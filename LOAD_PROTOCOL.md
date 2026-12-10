@@ -1,39 +1,43 @@
-# Core Loading Protocol
+# Loading and Runtime Protocol
 
-## 1. Canonical source and version
+## Canonical version
 
-- This repository is canonical for the general Core contract and Bootstrap.
-- Use a tagged release for operational use. Branch content is provisional.
-- Load all normative Core files from the same tag or commit. Never combine versions.
-- For audited or repository work, record the tag/commit and file revisions.
+The Core repository owns the runtime and all Core modules. Operational use requires a tagged release. During development, record the exact branch and commit and treat it as provisional.
 
-## 2. Minimum load sequence
+Never mix normative files or module revisions from different releases.
 
-1. Read `CORE_CONTRACT.md` in full.
-2. Read this protocol in full.
-3. Read the relevant route map from the task-module repository.
-4. Read the selected primary module in full.
-5. Read its mandatory dependencies and references in full.
-6. Load additional modules only when they own distinct useful work.
+## Load sequence
 
-Do not load the entire module repository for an ordinary task.
+1. Read `CORE_CONTRACT.md`, `CAPABILITY_MODEL.md` and this protocol from one revision.
+2. Parse the internal module registry and route rules from that same revision.
+3. Determine the task outcome and hard constraints before loading task modules.
+4. Load the complete primary Skill, applicable Profile and mandatory dependencies.
+5. Load a Workflow only if the task genuinely requires multi-step orchestration.
+6. Inspect live tool availability only for operations required by the plan.
+7. Record retrieval failures, truncation and unresolved dependencies.
 
-## 3. Retrieval requirements
+A summary, filename, route match or registry record does not substitute for the full mandatory module.
 
-A filename, link, registry entry, search excerpt or prior summary is not proof that a module was read. Fetch complete content using an available, authorized retrieval tool. Confirm returned path and version. Truncated or partial content is not a complete read.
+## Request-time capability assessment
 
-## 4. Failure behavior
+The runtime must not claim a complete inventory of all ChatGPT capabilities. It may inspect:
+- capabilities declared in the Core registry;
+- tools/actions actually exposed in the current session;
+- provider connection or authorization status when the provider exposes a reliable check;
+- task-specific constraints and user approvals.
 
-- If the Core contract cannot be retrieved, do not claim this Core was applied. Continue only with safe work that does not depend on it.
-- If a mandatory task module cannot be retrieved, block dependent work or disclose a bounded alternative that does not claim module compliance.
-- Never silently substitute stale content or a different version.
-- Provider failure is evidence about that operation, not proof that the entire task is impossible.
-- Preserve exact errors. Do not repeat an identical failed request without a material change.
+Do not probe unrelated accounts or enumerate hidden capabilities. Do not infer price, permissions or connection state from a tool's name.
 
-## 5. Context budget
+## Failure behavior
 
-Load in dependency order and only what the task needs. Metadata may support discovery but cannot replace full instructions required for execution. If context limits prevent loading mandatory material, disclose the limitation and narrow the work.
+- Core contract unavailable: do not claim Core compliance.
+- Mandatory module unavailable or truncated: stop dependent execution or clearly label a bounded alternative.
+- Optional module unavailable: continue without it if acceptance criteria remain achievable.
+- Tool absent: report that the operation is not exposed in this session; do not invent an integration.
+- Provider disconnected or unauthorized: report the specific state and use only a distinct permitted alternative.
+- Verification unavailable: report the result as unverified, not successful.
+- Preserve independent completed work and never replay successful writes during recovery.
 
-## 6. Runtime limitation
+## Runtime limitation
 
-A written protocol cannot force ChatGPT to access a URL or guarantee automatic retrieval. It works only when a suitable browsing, connector or file-reading capability is exposed and succeeds in the current session.
+Markdown cannot force ChatGPT to retrieve URLs, expose tools, connect accounts or run background work. The runtime operates only through capabilities actually available in the active ChatGPT session.

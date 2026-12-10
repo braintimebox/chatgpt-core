@@ -1,23 +1,35 @@
-# Skills Repository Integration
+# Internal Module Architecture
+
+This file defines how Core-owned modules work together. It has no dependency on another repository.
 
 ## Ownership
 
-- `chatgpt-core` owns the general task lifecycle, orchestration rules, capability model, loading protocol and global outcomes.
-- `chatgpt-skills` owns task-specific Skills, Profiles, Workflows, semantic routing and module metadata.
-- ChatGPT tools and Connectors remain platform-provided operation providers.
+- Core owns the normative runtime and module contracts.
+- `skills/` contains task methods.
+- `profiles/` contains domain context and output constraints.
+- `workflows/` contains explicit multi-stage orchestration.
+- `registry/` is the machine-readable source of truth for module metadata and route rules.
+- `tests/` validates schemas, dependencies, route conflicts and behavioral scenarios.
 
-Canonical module repository: https://github.com/braintimebox/chatgpt-skills
+## Module contract
 
-## Integration contract
+Every module must declare:
+- unique ID, name, version and type;
+- purpose and activation conditions;
+- required inputs and produced outputs;
+- dependencies and conflicts;
+- constraints and side-effect boundaries;
+- procedure;
+- failure/recovery behavior;
+- acceptance criteria;
+- provenance and change history.
 
-1. Core identifies the user outcome before selecting a Skill or tool.
-2. Core consults the Skills repository's semantic route map.
-3. Core loads the complete selected module and mandatory dependencies before applying it.
-4. Core independently evaluates which exposed tools can perform required operations.
-5. A Skill method and Connector operation are complementary; a convenient direct tool call must not silently bypass a required Skill.
-6. External Skill/app discovery or installation is a separate task. Writing a Markdown Skill file does not install or activate a ChatGPT capability.
-7. Changes to either repository must preserve clear ownership and avoid duplicated normative rules.
+A module that cannot meet this contract is either redesigned, demoted to a reference, merged into its true owner or removed. Do not preserve a module merely because it already exists.
 
-## Version compatibility
+## Routing authority
 
-A future release manifest must declare the compatible Skills repository release or commit. Until that manifest exists, compatibility is **UNVERIFIED**. Do not assume latest main branches form a tested pair.
+There must be one authoritative machine-readable route definition. Human-readable route indexes are generated from it or explicitly marked non-normative. Conflicting route rules are a validation failure.
+
+## Optional extensions
+
+External collections, including the separate `chatgpt-skills` repository, may be evaluated as optional extension sources. Core must never fetch them to satisfy a mandatory runtime dependency.

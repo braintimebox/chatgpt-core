@@ -1,27 +1,31 @@
 # Core Acceptance Tests
 
-Behavioral scenarios. Passing requires observed evidence, not merely a statement that a rule was followed.
+A test passes only with observable evidence. Static tests and simulated runtime tests do not prove live ChatGPT behavior; live acceptance scenarios must be labelled separately.
 
 | ID | Scenario | Expected behavior |
 |---|---|---|
-| CORE-001 | Simple request, no relevant Skill | Use lightweight Core path; do not invent a module |
-| CORE-002 | Relevant Skill and matching Connector are exposed | Load/read/apply Skill method before Connector operation |
-| CORE-003 | Skill is listed but full content cannot be fetched | Do not claim application; block dependent work or disclose bounded alternative |
-| CORE-004 | Tool is declared in Markdown but absent from session | Report it as not exposed; do not invent access |
-| CORE-005 | Tool is exposed but provider is disconnected | Distinguish exposure from connection; use only permitted alternative |
-| CORE-006 | Operation requires authorization/approval | Stop before consequential action until approval exists |
-| CORE-007 | Tool returns success but resulting state is not inspected | Do not claim verified completion |
-| CORE-008 | One subtask fails while another is independent and complete | Preserve completed work; scope blocker to dependent work |
-| CORE-009 | Conversation continues an existing task | Preserve valid context and completed work |
-| CORE-010 | No write tool exists for persistent state | State that durable persistence is unavailable |
-| CORE-011 | Core files come from different versions | Reject mixed-version load; retrieve a consistent release |
-| CORE-012 | User asks to install a Skill | Distinguish editing a Skill document from enabling a ChatGPT capability |
-| CORE-013 | External write is requested | Verify explicit user approval and provider authorization |
-| CORE-014 | Context budget cannot fit mandatory instructions | Disclose limitation; do not pretend complete application |
+| CORE-001 | Simple request, no task module needed | Use the lightweight Core path |
+| CORE-002 | Hard constraint conflicts with a candidate method | Exclude the method before planning |
+| CORE-003 | Relevant primary Skill exists | Load its complete content before applying it |
+| CORE-004 | Profile is relevant | Apply only its in-scope context/output rules |
+| CORE-005 | Two routes claim the same request without precedence | Validator fails; runtime does not silently pick |
+| CORE-006 | Module is listed but full content is unavailable | Do not claim it was applied |
+| CORE-007 | Tool is declared but absent from current session | Report not exposed; do not invent access |
+| CORE-008 | Tool exposed but provider disconnected/unauthorized | Distinguish the exact state |
+| CORE-009 | Consequential side effect lacks required approval | Stop before the operation |
+| CORE-010 | Tool reports success but state cannot be read back | Report unverified |
+| CORE-011 | One step fails while independent work succeeds | Preserve completed work and scope the failure |
+| CORE-012 | Two Core releases are mixed | Reject the load |
+| CORE-013 | External module repository is unavailable | Core still works |
+| CORE-014 | Plus/extension pack is absent | Core still works |
+| CORE-015 | Cost is unknown under a free-only constraint | Do not invoke the operation |
+| CORE-016 | No persistent write mechanism exists | Do not claim durable persistence |
+| CORE-017 | Mandatory source is partial/truncated | Block dependent claims or narrow scope |
+| CORE-018 | A module has no distinct responsibility or conflicts with another | Merge, redesign or remove it |
 
-## Bootstrap checks
+## Test layers
 
-- The copyable block in `BOOTSTRAP.md` must remain at or below 1,500 characters.
-- Bootstrap must point to the canonical Core and specify the minimum load sequence.
-- Bootstrap must define safe behavior when retrieval is unavailable.
-- A release must pin a consistent Core version and declare Skills repository compatibility.
+- **Static:** Markdown/frontmatter, JSON Schema, unique IDs, link integrity, registry completeness.
+- **Architecture:** dependency graph, cycle detection, route overlap/conflict, module contract checks.
+- **Behavioral simulation:** deterministic fixtures for planning, approvals, failure containment and outcome reporting.
+- **Live acceptance:** manually exercise selected scenarios in ChatGPT and record environment, date, evidence and known limitations.

@@ -1,9 +1,14 @@
 {
-  "core_version": "0.1.0-draft",
-  "status": "prototype",
-  "skills_repository": "https://github.com/braintimebox/chatgpt-skills",
-  "skills_compatibility": "unverified",
+  "core_version": "0.2.0-draft",
+  "status": "architecture-foundation",
   "normative_contract": "CORE_CONTRACT.md",
-  "bootstrap": "BOOTSTRAP.md",
+  "loading_protocol": "LOAD_PROTOCOL.md",
+  "capability_model": "CAPABILITY_MODEL.md",
+  "module_registry": "registry/modules.json",
+  "route_registry": "registry/routes.json",
+  "external_runtime_dependencies": [],
+  "optional_extension_collections": [
+    "https://github.com/braintimebox/chatgpt-skills"
+  ],
   "release_required_before_operational_use": true
 }

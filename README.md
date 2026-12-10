@@ -1,32 +1,37 @@
 # ChatGPT Core
 
-**Status:** architecture prototype, v0.1.0-draft.
+**Status:** architecture foundation, draft. Not a production release.
 
-A compact Bootstrap plus a versioned normative Core for ChatGPT-native task orchestration.
+ChatGPT Core is a standalone, constraint-aware runtime specification and module system. It owns its own runtime contract, capability model, routing, Skills, Profiles, Workflows, registries and tests.
 
-## Three layers
+## Design principles
 
-1. **Bootstrap:** minimal Custom Instructions text that points to the authoritative Core.
-2. **System Core:** lifecycle, decision rules, capability model, loading, recovery and verification contracts.
-3. **Task modules:** Skills, Profiles, Workflows and references loaded selectively.
+- **Core is independent.** It must work without `chatgpt-skills`, Plus packs, external repositories, custom servers or paid infrastructure.
+- **Outcome before routing.** Understand the requested result and constraints before selecting modules or tools.
+- **Capability intelligence, not capability fantasy.** Distinguish documented capabilities from tools exposed in the current session, connected providers, authorization, approval and verified outcomes.
+- **Smallest sufficient plan.** Add a Skill, Profile, Workflow or tool only when it has a distinct job.
+- **No silent degradation.** Missing mandatory inputs, modules or operations are explicit; completed independent work is preserved.
+- **Verification is part of execution.** A tool call is not proof that the requested outcome was achieved.
+- **One source of truth.** Machine-readable registries and routing rules are authoritative; generated indexes must not become competing policy sources.
+- **No background machinery by default.** No polling, cron, autonomous updates or permanent agent unless a later, separately approved requirement justifies it.
 
-## Source ownership
+## Architecture documents
 
-- This repository owns the general Core contract and Bootstrap.
-- [chatgpt-skills](https://github.com/braintimebox/chatgpt-skills) remains the source for task-specific Skills, Profiles, semantic routing and module metadata.
-- Tools and Connectors are operation providers exposed by the active ChatGPT session. Documentation does not create access or permissions.
-
-## Limitations
-
-This is an instruction-level architecture, not a deployed orchestrator. It cannot guarantee automatic retrieval, durable mutable state, deterministic enforcement, hidden tool access or background execution. Treat these capabilities as available only when exposed and verified.
-
-## Start here
-
-- [Bootstrap](BOOTSTRAP.md)
+- [Requirements and constraints](docs/REQUIREMENTS.md)
+- [System architecture](docs/ARCHITECTURE.md)
+- [Architecture decisions](docs/DECISIONS.md)
 - [Core contract](CORE_CONTRACT.md)
-- [Loading protocol](LOAD_PROTOCOL.md)
+- [Loading and runtime protocol](LOAD_PROTOCOL.md)
 - [Capability model](CAPABILITY_MODEL.md)
-- [Skills integration](SKILLS_INTEGRATION.md)
 - [Acceptance tests](ACCEPTANCE_TESTS.md)
+- [Bootstrap](BOOTSTRAP.md)
 
-This repository is currently public. Do not store secrets, credentials or private user data here.
+## Module ownership
+
+This repository owns all modules required for Core operation. Optional extension collections may exist elsewhere, including the separate `chatgpt-skills` project, but are never runtime dependencies of Core.
+
+## Implementation boundary
+
+The first implementation target is ChatGPT-native runtime behavior plus repository-backed configuration and automated validation. GitHub Actions may validate static contracts and simulated scenarios. It cannot prove every behavior of the live ChatGPT product. Codespaces is an optional development environment, not a runtime dependency. Additional infrastructure is deferred until a demonstrated requirement needs it.
+
+Do not store secrets, credentials or private user data in this public repository.
