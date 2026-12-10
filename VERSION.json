@@ -1,0 +1,9 @@
+{
+  "core_version": "0.1.0-draft",
+  "status": "prototype",
+  "skills_repository": "https://github.com/braintimebox/chatgpt-skills",
+  "skills_compatibility": "unverified",
+  "normative_contract": "CORE_CONTRACT.md",
+  "bootstrap": "BOOTSTRAP.md",
+  "release_required_before_operational_use": true
+}
