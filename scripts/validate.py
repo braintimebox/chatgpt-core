@@ -34,11 +34,35 @@ def resolve_plan(routes, intent, source_type=None, needs_source=False):
     primary = resolve_route(routes, intent)
     selected = next((r for r in routes["routes"] if r["intent"] == intent), {})
     supporting = list(selected.get("supporting", []))
-    if needs_source and source_type:
+    if needs_source:
         helper = routes.get("source_helpers", {}).get(source_type)
-        if helper and helper != primary and helper not in supporting:
+        if not helper:
+            raise ValueError("unresolved required source helper: " + str(source_type))
+        if helper != primary and helper not in supporting:
             supporting.insert(0, helper)
     return {"primary": primary, "workflow": selected.get("workflow"), "supporting": supporting}
+
+def required_paths(registry, plan, overlays=()):
+    """Static load-set calculation; actual execution order is defined by the workflow."""
+    ids = {m["id"]: m for m in registry["modules"]}
+    ordered, seen, visiting = [], set(), set()
+    def add(mid):
+        if mid in (None, "CORE_ONLY") or mid in seen:
+            return
+        if mid in visiting:
+            raise ValueError("dependency cycle: " + str(mid))
+        if mid not in ids:
+            raise ValueError("unresolved required module: " + str(mid))
+        visiting.add(mid)
+        for dep in ids[mid]["dependencies"]:
+            add(dep)
+        visiting.remove(mid)
+        seen.add(mid)
+        ordered.append(ids[mid]["path"])
+    for mid in [plan["workflow"], *plan["supporting"], plan["primary"], *overlays]:
+        add(mid)
+    base = ["CORE_CONTRACT.md", "registry/routes.json", "registry/modules.json"]
+    return base + (["COMMON.md"] if ordered else []) + ordered
 
 def validate(root=ROOT):
     errors = []
@@ -80,6 +104,22 @@ def validate(root=ROOT):
                 errors.append("missing/internal-only module path: " + str(path))
             if not isinstance(m["dependencies"], list):
                 raise ValueError("dependencies must be an array")
+            expected_dir = {"skill": "skills/", "profile": "profiles/", "workflow": "workflows/"}.get(m["type"])
+            if expected_dir and not path.startswith(expected_dir):
+                errors.append("module path outside owning directory: " + str(path))
+        actual = {p.relative_to(root).as_posix() for folder in ("skills", "profiles", "workflows") for p in (root / folder).rglob("*.md") if p.is_file()}
+        for path in sorted(actual - paths):
+            errors.append("unregistered module file: " + path)
+        for mid, m in ids.items():
+            for rel in m.get("relationships", []):
+                if rel.get("target") not in ids:
+                    errors.append("unresolved relationship: " + mid + " -> " + str(rel.get("target")))
+                if rel.get("type") not in {"handoff", "conditional", "context", "contract", "reference", "test"}:
+                    errors.append("invalid relationship type: " + mid)
+                if rel.get("type") == "conditional" and not rel.get("when"):
+                    errors.append("missing relationship condition: " + mid)
+                if rel.get("type") == "contract" and not (rel.get("contract") and rel.get("version")):
+                    errors.append("missing relationship contract: " + mid)
         visiting, visited = set(), set()
         def visit(mid):
             if mid in visiting:
@@ -135,9 +175,22 @@ def validate(root=ROOT):
                 if primary not in ids:
                     errors.append("unresolved overlay primary: " + str(primary))
             reachable.add(mid)
+        pending = [mid for mid in reachable if mid in ids]
+        while pending:
+            mid = pending.pop()
+            for dep in ids[mid]["dependencies"]:
+                if dep in ids and dep not in reachable:
+                    reachable.add(dep)
+                    pending.append(dep)
         for mid in sorted(set(ids) - reachable):
-            if not any(mid in m["dependencies"] for m in ids.values()):
-                errors.append("unreachable module: " + mid)
+            errors.append("unreachable module: " + mid)
+        for route in routes["routes"]:
+            try:
+                load_set = required_paths(modules, resolve_plan(routes, route["intent"]))
+                if len(load_set) != len(set(load_set)) or not all(internal_file(root, p) for p in load_set):
+                    errors.append("invalid required load set: " + route["intent"])
+            except (ValueError, KeyError) as exc:
+                errors.append("invalid required load set: " + str(exc))
         for filename, limit, lines in (
             ("bootstrap/CI_1500.txt", 1500, policy["common"]),
         ):
@@ -147,6 +200,8 @@ def validate(root=ROOT):
                 errors.append("bootstrap drift: " + filename)
             if len(actual) > limit:
                 errors.append("bootstrap length: " + filename)
+            if "REF: " + version["candidate_ref"] not in actual or "Resolve once to commit SHA" not in actual:
+                errors.append("bootstrap candidate ref drift: " + filename)
     except (OSError, ValueError, KeyError, TypeError, RecursionError) as exc:
         errors.append("invalid/incomplete foundation: " + str(exc))
     return errors

@@ -3,72 +3,12 @@
   "core_version": "0.2.0-draft",
   "modules": [
     {
-      "id": "2010",
-      "name": "Source Capture",
-      "version": "1.6.0",
-      "type": "skill",
-      "path": "skills/2010_source_capture.md",
-      "purpose": "Retrieve source identity, actual content, coverage and provenance",
-      "dependencies": [],
-      "source": {
-        "repository": "braintimebox/chatgpt-skills",
-        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
-        "path": "2010_SKILL_SOURCE_CAPTURE.md"
-      },
-      "compatibility": "unverified"
-    },
-    {
-      "id": "2003",
-      "name": "YouTube Intelligence",
-      "version": "1.5.0",
-      "type": "skill",
-      "path": "skills/2003_youtube_intelligence.md",
-      "purpose": "Interpret captured YouTube content and distinguish claims",
-      "dependencies": [],
-      "source": {
-        "repository": "braintimebox/chatgpt-skills",
-        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
-        "path": "2003_SKILL_YOUTUBE_INTELLIGENCE.md"
-      },
-      "compatibility": "unverified"
-    },
-    {
-      "id": "2008",
-      "name": "Response Design",
-      "version": "1.1.0",
-      "type": "skill",
-      "path": "skills/2008_response_design.md",
-      "purpose": "Structure requested deliverables and visual briefs",
-      "dependencies": [],
-      "source": {
-        "repository": "braintimebox/chatgpt-skills",
-        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
-        "path": "2008_SKILL_RESPONSE_DESIGN.md"
-      },
-      "compatibility": "unverified"
-    },
-    {
-      "id": "2005",
-      "name": "File and Data Auditor",
-      "version": "1.0.0",
-      "type": "skill",
-      "path": "skills/2005_file_data_auditor.md",
-      "purpose": "Inspect files/data and verify coverage",
-      "dependencies": [],
-      "source": {
-        "repository": "braintimebox/chatgpt-skills",
-        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
-        "path": "2005_SKILL_FILE_DATA_AUDITOR.md"
-      },
-      "compatibility": "unverified"
-    },
-    {
       "id": "2000",
       "name": "Deep Research",
       "version": "1.0.0",
       "type": "skill",
       "path": "skills/2000_deep_research.md",
-      "purpose": "Research and verify external evidence",
+      "purpose": "Research current facts and verify claims",
       "dependencies": [],
       "source": {
         "repository": "braintimebox/chatgpt-skills",
@@ -78,12 +18,27 @@
       "compatibility": "unverified"
     },
     {
+      "id": "2001",
+      "name": "Code Audit",
+      "version": "1.1.0",
+      "type": "skill",
+      "path": "skills/2001_code_audit.md",
+      "purpose": "Debug and audit existing code",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "4d570059a9a502bc3b549a714326236a23ad227b",
+        "path": "2001_SKILL_CODE_AUDIT.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
       "id": "2002",
-      "name": "Architecture Specification",
+      "name": "Architecture Spec",
       "version": "1.0.0",
       "type": "skill",
       "path": "skills/2002_architecture_spec.md",
-      "purpose": "Design coherent architecture and acceptance checks",
+      "purpose": "Design systems and technical specifications",
       "dependencies": [],
       "source": {
         "repository": "braintimebox/chatgpt-skills",
@@ -93,12 +48,104 @@
       "compatibility": "unverified"
     },
     {
+      "id": "2003",
+      "name": "YouTube Intelligence",
+      "version": "1.5.0",
+      "type": "skill",
+      "path": "skills/2003_youtube_intelligence.md",
+      "purpose": "Interpret captured YouTube video content; route transcript/caption acquisition to Skill 2010 and distinct creator/channel analytics to the matching native provider Skill",
+      "dependencies": [],
+      "relationships": [
+        {
+          "target": "2010",
+          "type": "conditional",
+          "when": "source contents/transcript needed"
+        },
+        {
+          "target": "3004",
+          "type": "context",
+          "when": "Architect/system analysis mode selected"
+        },
+        {
+          "target": "3006",
+          "type": "context",
+          "when": "engaging clickbait-style presentation materially improves the analysis"
+        },
+        {
+          "target": "2000",
+          "type": "conditional",
+          "when": "fresh independent research or primary-source verification is needed"
+        },
+        {
+          "target": "2005",
+          "type": "conditional",
+          "when": "user-supplied documents or datasets are part of the requested analysis"
+        },
+        {
+          "target": "2008",
+          "type": "conditional",
+          "when": "source-only Community workflow or requested visual brief"
+        }
+      ],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "4d570059a9a502bc3b549a714326236a23ad227b",
+        "path": "2003_SKILL_YOUTUBE_INTELLIGENCE.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "2004",
+      "name": "Linux and PowerShell",
+      "version": "1.0.0",
+      "type": "skill",
+      "path": "skills/2004_linux_powershell.md",
+      "purpose": "Support operating systems and shells",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "4d570059a9a502bc3b549a714326236a23ad227b",
+        "path": "2004_SKILL_LINUX_POWERSHELL.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "2005",
+      "name": "File and Data Auditor",
+      "version": "1.0.0",
+      "type": "skill",
+      "path": "skills/2005_file_data_auditor.md",
+      "purpose": "Inspect user files and datasets",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
+        "path": "2005_SKILL_FILE_DATA_AUDITOR.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "2006",
+      "name": "Automation Architect",
+      "version": "1.0.0",
+      "type": "skill",
+      "path": "skills/2006_automation_architect.md",
+      "purpose": "Design automation workflows",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "4d570059a9a502bc3b549a714326236a23ad227b",
+        "path": "2006_SKILL_AUTOMATION_ARCHITECT.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
       "id": "2007",
       "name": "Decision Intelligence",
       "version": "1.0.0",
       "type": "skill",
       "path": "skills/2007_decision_intelligence.md",
-      "purpose": "Compare decisions under constraints",
+      "purpose": "Compare options and prioritize",
       "dependencies": [],
       "source": {
         "repository": "braintimebox/chatgpt-skills",
@@ -108,12 +155,57 @@
       "compatibility": "unverified"
     },
     {
+      "id": "2008",
+      "name": "Response Design",
+      "version": "1.1.0",
+      "type": "skill",
+      "path": "skills/2008_response_design.md",
+      "purpose": "Structure complex or reusable responses",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
+        "path": "2008_SKILL_RESPONSE_DESIGN.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "2009",
+      "name": "ChatGPT Personalization",
+      "version": "1.0.0",
+      "type": "skill",
+      "path": "skills/2009_chatgpt_personalization.md",
+      "purpose": "Map personalization requests to supported settings",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "4d570059a9a502bc3b549a714326236a23ad227b",
+        "path": "2009_SKILL_CHATGPT_PERSONALIZATION.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "3000",
+      "name": "Kitchen Assistant",
+      "version": "1.4.0",
+      "type": "profile",
+      "path": "profiles/3000_kitchen_assistant.md",
+      "purpose": "Cooking and kitchen support",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "4d570059a9a502bc3b549a714326236a23ad227b",
+        "path": "3000_PROFILE_KITCHEN_ASSISTANT.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
       "id": "3001",
       "name": "Nutrition Photo",
       "version": "1.0.0",
       "type": "profile",
       "path": "profiles/3001_nutrition_photo.md",
-      "purpose": "Estimate food from a photo with stated uncertainty",
+      "purpose": "Estimate meal contents from photos",
       "dependencies": [],
       "source": {
         "repository": "braintimebox/chatgpt-skills",
@@ -123,17 +215,89 @@
       "compatibility": "unverified"
     },
     {
+      "id": "3002",
+      "name": "Biohacking",
+      "version": "1.0.0",
+      "type": "profile",
+      "path": "profiles/3002_biohacking.md",
+      "purpose": "Personal physiology and recovery context",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "4d570059a9a502bc3b549a714326236a23ad227b",
+        "path": "3002_PROFILE_BIOHACKING.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "3003",
+      "name": "OLX Marketplace",
+      "version": "1.0.0",
+      "type": "profile",
+      "path": "profiles/3003_olx_marketplace.md",
+      "purpose": "Evaluate and write Polish OLX listings",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "4d570059a9a502bc3b549a714326236a23ad227b",
+        "path": "3003_PROFILE_OLX_MARKETPLACE.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
       "id": "3004",
-      "name": "Architect",
+      "name": "Semantic Burning Architect",
       "version": "1.3.0",
       "type": "profile",
       "path": "profiles/3004_semantic_burning_architect.md",
-      "purpose": "Evidence-grounded systemic analysis/presentation overlay",
+      "purpose": "Cross-source systemic analysis and high-impact evidence-grounded presentation",
       "dependencies": [],
+      "relationships": [
+        {
+          "target": "2003",
+          "type": "conditional",
+          "when": "YouTube/video source analysis is part of the deliverable"
+        },
+        {
+          "target": "2010",
+          "type": "conditional",
+          "when": "source content must be retrieved or captured"
+        },
+        {
+          "target": "2000",
+          "type": "conditional",
+          "when": "fresh external research or independent claim verification is needed"
+        },
+        {
+          "target": "2005",
+          "type": "conditional",
+          "when": "user files, documents, spreadsheets or datasets require structured inspection"
+        },
+        {
+          "target": "3006",
+          "type": "context",
+          "when": "high-energy persuasive presentation materially improves the result"
+        }
+      ],
       "source": {
         "repository": "braintimebox/chatgpt-skills",
         "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
         "path": "3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "3005",
+      "name": "Clickbait Core",
+      "version": "1.0.0",
+      "type": "profile",
+      "path": "profiles/3005_clickbait_core.md",
+      "purpose": "Concise structured problem analysis",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "4d570059a9a502bc3b549a714326236a23ad227b",
+        "path": "3005_PROFILE_CLICKBAIT_CORE.md"
       },
       "compatibility": "unverified"
     },
@@ -143,12 +307,161 @@
       "version": "1.0.0",
       "type": "profile",
       "path": "profiles/3006_clickbait_communication.md",
-      "purpose": "Persuasive presentation when appropriate",
+      "purpose": "Engaging persuasive communication",
       "dependencies": [],
       "source": {
         "repository": "braintimebox/chatgpt-skills",
         "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
         "path": "3006_PROFILE_CLICKBAIT_COMMUNICATION.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "3007",
+      "name": "English Coach",
+      "version": "1.0.0",
+      "type": "profile",
+      "path": "profiles/3007_english_coach.md",
+      "purpose": "English practice and correction",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "4d570059a9a502bc3b549a714326236a23ad227b",
+        "path": "3007_PROFILE_ENGLISH_COACH.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "3008",
+      "name": "Engineering Analyst",
+      "version": "1.0.0",
+      "type": "profile",
+      "path": "profiles/3008_engineering_analyst.md",
+      "purpose": "Concise technical explanations",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "4d570059a9a502bc3b549a714326236a23ad227b",
+        "path": "3008_PROFILE_ENGINEERING_ANALYST.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "2010",
+      "name": "Source Capture",
+      "version": "1.6.0",
+      "type": "skill",
+      "path": "skills/2010_source_capture.md",
+      "purpose": "Universally retrieve source content from URLs, files, attachments and media; preserve provenance, coverage and user-supplied Capture Bundle fallback",
+      "dependencies": [],
+      "relationships": [
+        {
+          "target": "2003",
+          "type": "handoff",
+          "contract": "youtube-analysis-input",
+          "version": "1.0"
+        },
+        {
+          "target": "2005",
+          "type": "conditional",
+          "when": "structured-document-analysis"
+        },
+        {
+          "target": "2000",
+          "type": "conditional",
+          "when": "fresh external research or claim verification is requested"
+        },
+        {
+          "target": "3004",
+          "type": "context",
+          "when": "cross-source Architect presentation is selected after evidence handoff"
+        },
+        {
+          "target": "2003",
+          "type": "handoff",
+          "contract": "youtube-community-input",
+          "version": "1.0"
+        },
+        {
+          "target": "2008",
+          "type": "conditional",
+          "when": "source-only Community workflow after interpretation"
+        }
+      ],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
+        "path": "2010_SKILL_SOURCE_CAPTURE.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "2011",
+      "name": "Cooking Execution",
+      "version": "1.4.0",
+      "type": "skill",
+      "path": "skills/2011_cooking_execution.md",
+      "purpose": "Produce executable, safe and time-efficient cooking plans",
+      "dependencies": [],
+      "relationships": [
+        {
+          "target": "2012",
+          "type": "conditional",
+          "when": "user explicitly requests task-manager operation"
+        },
+        {
+          "target": "3000",
+          "type": "contract",
+          "contract": "kitchen-recipe-presentation",
+          "version": "1.0.0"
+        },
+        {
+          "target": "3000",
+          "type": "conditional",
+          "when": "default full recipe presentation"
+        }
+      ],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "4d570059a9a502bc3b549a714326236a23ad227b",
+        "path": "2011_SKILL_COOKING_EXECUTION.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "2012",
+      "name": "TickTick Execution",
+      "version": "1.0.0",
+      "type": "skill",
+      "path": "skills/2012_ticktick_execution.md",
+      "purpose": "Safely create, inspect, update and organize TickTick tasks and native checklists",
+      "dependencies": [],
+      "relationships": [
+        {
+          "target": "2011",
+          "type": "conditional",
+          "when": "task creation is a cooking or shopping-list action"
+        }
+      ],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "4d570059a9a502bc3b549a714326236a23ad227b",
+        "path": "2012_SKILL_TICKTICK_EXECUTION.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "2013",
+      "name": "Capability Expansion",
+      "version": "1.0.0",
+      "type": "skill",
+      "path": "skills/2013_capability_expansion.md",
+      "purpose": "On-demand research and evaluation of external Skills, MCP servers, plugins and integrations",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "4d570059a9a502bc3b549a714326236a23ad227b",
+        "path": "2013_SKILL_CAPABILITY_EXPANSION.md"
       },
       "compatibility": "unverified"
     },
@@ -174,6 +487,28 @@
         "2003",
         "2008"
       ],
+      "compatibility": "unverified"
+    },
+    {
+      "id": "W03",
+      "name": "Kitchen recipe and task handoff",
+      "version": "1.0.0",
+      "type": "workflow",
+      "path": "workflows/kitchen.md",
+      "purpose": "Use one verified RecipePlan; present it or hand shopping items to the explicitly requested task action",
+      "dependencies": [
+        "2011"
+      ],
+      "compatibility": "unverified"
+    },
+    {
+      "id": "W04",
+      "name": "Compound evidence and design handoffs",
+      "version": "1.0.0",
+      "type": "workflow",
+      "path": "workflows/composition.md",
+      "purpose": "Compose research with decisions or architecture with automation when both stages are necessary",
+      "dependencies": [],
       "compatibility": "unverified"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "core_version": "0.2.0-draft",
-  "status": "architecture-foundation",
+  "status": "integrated-candidate",
   "normative_contract": "CORE_CONTRACT.md",
   "loading_protocol": "LOAD_PROTOCOL.md",
   "capability_model": "CAPABILITY_MODEL.md",
@@ -10,5 +10,6 @@
   "optional_extension_collections": [
     "https://github.com/braintimebox/chatgpt-skills"
   ],
-  "release_required_before_operational_use": true
+  "release_required_before_operational_use": true,
+  "candidate_ref": "work/p0-foundation-2026-12-12"
 }

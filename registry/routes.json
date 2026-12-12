@@ -2,7 +2,7 @@
   "schema_version": 1,
   "core_version": "0.2.0-draft",
   "default": "CORE_ONLY",
-  "precedence": "Explicit task or applicable domain route first; otherwise select source-only route by source type. Source helpers do not change primary ownership. Keep continuation route unless goal changes.",
+  "precedence": "Retain established goal unless changed. Explicit task owns the deliverable; select the most specific applicable domain route. Food photo without different explicit intent uses 3001. Source-only inputs use their source-type route; explicit task + source adds only required evidence/inspection helpers. Distinguish new video, Community post, saved notes, raw transcript, file and ordinary URL. Explicit TickTick action takes 2012; cooking calculation is 2011 only if necessary. Existing code/bug/log takes 2001; shell/OS operation itself takes 2004. Explicit tool research takes 2013; general research takes 2000; decision takes 2007 with research helper only when required. Use one primary method and compatible presentation; no matching route means CORE_ONLY, not a bypass for missing required modules.",
   "routes": [
     {
       "intent": "food_photo",
@@ -73,6 +73,115 @@
       "intent": "layout",
       "primary": "2008",
       "description": "Requested response structure or presentation"
+    },
+    {
+      "intent": "code_error",
+      "primary": "2001",
+      "description": "Debug or audit existing code, logs, test failure or repository changes"
+    },
+    {
+      "intent": "shell",
+      "primary": "2004",
+      "description": "Shell/Linux/PowerShell commands or operating-system diagnostics"
+    },
+    {
+      "intent": "automation",
+      "primary": "2006",
+      "description": "Bot, trigger, schedule or operational automation design/action"
+    },
+    {
+      "intent": "chatgpt_settings",
+      "primary": "2009",
+      "description": "ChatGPT personalization or settings"
+    },
+    {
+      "intent": "new_tools",
+      "primary": "2013",
+      "description": "Explicit external capability/tool research, not automatic installation"
+    },
+    {
+      "intent": "ticktick",
+      "primary": "2012",
+      "description": "Explicit TickTick read or write; use existing task/list data when supplied"
+    },
+    {
+      "intent": "cooking",
+      "primary": "2011",
+      "workflow": "W03",
+      "supporting": [
+        "3000"
+      ],
+      "description": "Full recipe or cooking plan; verified RecipePlan and default shopping presentation"
+    },
+    {
+      "intent": "cooking_narrow",
+      "primary": "2011",
+      "description": "Narrow cooking question; no forced full recipe or shopping output"
+    },
+    {
+      "intent": "cooking_ticktick",
+      "primary": "2012",
+      "workflow": "W03",
+      "supporting": [
+        "2011"
+      ],
+      "description": "Explicit task-manager action requiring fresh recipe or shopping quantity calculation; no repeated calculation for existing lists"
+    },
+    {
+      "intent": "biohacking",
+      "primary": "3002",
+      "description": "Physiology or wellness context when a bounded explanation is sufficient"
+    },
+    {
+      "intent": "biohacking_research",
+      "primary": "2000",
+      "supporting": [
+        "3002"
+      ],
+      "description": "Physiology, supplements, recovery or sleep topic requiring source-grounded research"
+    },
+    {
+      "intent": "olx",
+      "primary": "3003",
+      "description": "OLX Poland marketplace listing or listing optimization"
+    },
+    {
+      "intent": "english_coaching",
+      "primary": "3007",
+      "description": "English practice, correction or coaching in an established learning context"
+    },
+    {
+      "intent": "technical_explanation",
+      "primary": "3008",
+      "description": "Concise technical explanation without a more specific task method"
+    },
+    {
+      "intent": "system_problem",
+      "primary": "3005",
+      "description": "Explicit or clearly intended compact systematic problem analysis; not a replacement for architecture or code audit"
+    },
+    {
+      "intent": "persuasive_communication",
+      "primary": "3006",
+      "description": "Requested persuasive presentation or communication; retain facts and requested form"
+    },
+    {
+      "intent": "research_decision",
+      "primary": "2007",
+      "workflow": "W04",
+      "supporting": [
+        "2000"
+      ],
+      "description": "Decision requiring fresh evidence; research supplies evidence before decision"
+    },
+    {
+      "intent": "architecture_automation",
+      "primary": "2006",
+      "workflow": "W04",
+      "supporting": [
+        "2002"
+      ],
+      "description": "Automation deliverable requiring architecture design first"
     }
   ],
   "source_helpers": {
@@ -81,7 +190,8 @@
     "youtube_community_post": "2010",
     "youtube_video": "W01",
     "youtube_transcript": "2010",
-    "file_data": "2005"
+    "file_data": "2005",
+    "saved_youtube_notes": "W01"
   },
   "overlays": [
     {
@@ -102,6 +212,25 @@
         "2008"
       ],
       "when": "Persuasive presentation materially improves requested output"
+    },
+    {
+      "module": "3005",
+      "primary": [
+        "2002",
+        "2007",
+        "2008"
+      ],
+      "when": "Compact systemic problem presentation materially helps and is compatible with the user's requested format; do not combine competing formats"
+    },
+    {
+      "module": "3008",
+      "primary": [
+        "2001",
+        "2002",
+        "2004",
+        "2006"
+      ],
+      "when": "Concise technical presentation adds value without replacing the technical method"
     }
   ]
 }

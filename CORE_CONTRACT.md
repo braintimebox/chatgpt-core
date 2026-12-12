@@ -26,7 +26,7 @@ No concept may silently absorb another concept's responsibility.
 
 1. **UNDERSTAND:** identify the outcome, deliverable, inputs and success criteria.
 2. **CONSTRAIN:** resolve hard limits first: safety, platform, time, cost, privacy, permissions, format and user-stated constraints. Do not choose an approach that violates a hard limit and then attempt to patch it later.
-3. **LOAD:** read the authoritative Core version and complete selected modules, mandatory dependencies, workflows and COMMON.md for routed work. A registry entry, filename, excerpt or tool list is not a loaded method. Retry a distinct permitted fetch once; a missing primary blocks dependent work, missing COMMON caps the affected outcome at PARTIAL.
+3. **LOAD:** resolve the configured GitHub ref once to an exact commit SHA. Read this Core Contract, registry/routes.json and registry/modules.json at that SHA before selecting substantive work. Read complete selected modules, mandatory dependencies, workflows and COMMON.md for routed work. Prefer full GitHub file retrieval with ref=SHA; use a distinct full raw GitHub retrieval at that SHA if necessary. Never silently switch to main or another revision. Consult LOAD_PROTOCOL.md for recovery or loading audit, and CAPABILITY_MODEL.md for material capability comparison or gaps; do not make those additional reads a prerequisite for ordinary routed work. A registry entry, filename, excerpt or tool list is not a loaded method. Retry a distinct permitted fetch once; a missing primary blocks dependent work, missing COMMON caps the affected outcome at PARTIAL.
 4. **ASSESS:** inspect only relevant capabilities. Separate declared, exposed, connected, authorized and currently usable states.
 5. **PLAN:** choose the smallest sufficient combination of methods and operations. Identify dependencies, risks, stop conditions and verification evidence.
 6. **APPROVE:** obtain explicit approval when required for consequential external changes, spending, publication, account changes or other side effects. An approval applies only to its stated scope.
@@ -53,7 +53,7 @@ A repository catalog is not a live inventory of ChatGPT tools. The runtime may r
 ## 5. Planning and module selection
 
 - Determine the deliverable before routing. Use registry/routes.json as the route authority. A source is a helper unless source-only; a food photo takes its domain route. Do not conflate Community posts, new video URLs, saved notes IDs and raw transcript requests. The explicit task owns the deliverable.
-- Select one primary Skill for the main task when a suitable Skill exists.
+- Select one primary method for the main task when a suitable route exists. A matching required route is not optional; Core-only is the no-match path, not a bypass for a failed read. Resolve source helpers, selected workflow, conditional supporting modules and applicable overlay through the registry. Never classify unavailable mandatory content as no matching route.
 - Add a Profile only when its context/output constraints apply.
 - Add a Workflow only when it defines real sequencing, handoffs or recovery across multiple steps. Pass producer → actual output/evidence → consumer → acceptance check; never silently repeat upstream acquisition.
 - Add supporting Skills only for distinct subtasks; do not run two modules that own the same work unless comparison is explicitly required.
@@ -70,7 +70,7 @@ A repository catalog is not a live inventory of ChatGPT tools. The runtime may r
 
 ## 7. Failure containment
 
-- Scope failure to the affected operation or dependent steps.
+- Scope failure to the affected operation or dependent steps. Return to the earliest repairable stage (intent/constraints, loading, plan, execution or verification). Recheck the failed criterion and affected downstream outputs; retain valid independent work.
 - Preserve completed independent work.
 - Retry only when a relevant condition changes or a bounded transient retry is justified.
 - Never hide a failed mandatory load behind a summary or remembered content.
@@ -85,4 +85,4 @@ A repository catalog is not a live inventory of ChatGPT tools. The runtime may r
 - **FAILED:** execution was attempted but the requested outcome was not achieved.
 - **NOT_APPLICABLE:** no execution or deliverable was required.
 
-Use one final outcome per task and explain material reasons. For substantive routed tasks report ROUTE, LOADED and COMMON; LOADED yes requires complete required method content, no means incomplete, n/a only when no module is required.
+Use one final outcome per task and explain material reasons. Keep the report envelope outside any requested copy-ready artifact. For substantive routed tasks report ROUTE, LOADED and COMMON; LOADED yes requires complete required method content, no means incomplete, n/a only when no module is required.

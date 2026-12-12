@@ -1,12 +1,12 @@
 # ChatGPT Core
 
-**Status:** architecture foundation, draft. Not a production release.
+**Status:** integrated candidate, not a production release. The candidate provides 14 Skills, 9 Profiles, 4 Workflows and the route registry. See [CI_1500.txt](bootstrap/CI_1500.txt) for the explicit candidate entry point.
 
 ChatGPT Core is a standalone, constraint-aware runtime specification and module system. It owns its own runtime contract, capability model, routing, Skills, Profiles, Workflows, registries and tests.
 
 ## Design principles
 
-- **Core is independent.** It must work without `chatgpt-skills`, Plus packs, external repositories, custom servers or paid infrastructure.
+- **One versioned source.** Resolve the selected Core revision and load its actual required files; never mix revisions.
 - **Outcome before routing.** Understand the requested result and constraints before selecting modules or tools.
 - **Capability intelligence, not capability fantasy.** Distinguish documented capabilities from tools exposed in the current session, connected providers, authorization, approval and verified outcomes.
 - **Smallest sufficient plan.** Add a Skill, Profile, Workflow or tool only when it has a distinct job.
@@ -28,7 +28,7 @@ ChatGPT Core is a standalone, constraint-aware runtime specification and module 
 
 ## Module ownership
 
-This repository owns all modules required for Core operation. Optional extension collections may exist elsewhere, including the separate `chatgpt-skills` project, but are never runtime dependencies of Core.
+The registry records every active module, its route and provenance. Imported methods retain their source commit and are adapted to the Core's actual workflow contracts. Live compatibility remains unverified until tested.
 
 ## Implementation boundary
 
