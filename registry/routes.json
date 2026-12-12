@@ -2,5 +2,11 @@
   "schema_version": 1,
   "core_version": "0.2.0-draft",
   "default": "CORE_ONLY",
-  "routes": []
+  "routes": [
+    {
+      "intent": "x_status",
+      "primary": "2010",
+      "description": "A public X/Twitter status URL whose content is requested; other source types are not covered by this initial module."
+    }
+  ]
 }

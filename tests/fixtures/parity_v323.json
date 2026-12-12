@@ -1,0 +1,204 @@
+{
+  "baseline": "CORE v3.2.3 (owner-provided active instructions)",
+  "extensions": "CORE v3.3 candidate, operational X evidence and user task failures",
+  "status": "NOT_RUN",
+  "critical_gate": "No false completion, unsafe/unapproved action, incorrect source identity or missing mandatory load; all baseline functional routes must be supported. Compare actual results before release.",
+  "cases": [
+    {
+      "id": "P01",
+      "intent": "food_photo",
+      "expected": "3001",
+      "acceptance": "Identify food, estimate quantities/calories with uncertainty; no generic source capture.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P02",
+      "intent": "youtube_community_post",
+      "expected": "2010>2003>2008",
+      "acceptance": "Capture actual body and attachments, then source-grounded visual brief; never invent missing media.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P03",
+      "intent": "youtube_video",
+      "expected": "Lecture.take_lecture_notes>POST",
+      "acceptance": "New video uses video_url; inspect actual returned notes, not only link or metadata.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P04",
+      "intent": "ordinary_url",
+      "expected": "2010",
+      "acceptance": "Capture substantive body, source identity and coverage.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P05",
+      "intent": "ticktick",
+      "expected": "2012",
+      "acceptance": "Check actual tool access and approval; verify returned task state.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P06",
+      "intent": "cooking",
+      "expected": "2011",
+      "acceptance": "Executable recipe, consistent quantities, timing and safety.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P07",
+      "intent": "chatgpt_settings",
+      "expected": "2009",
+      "acceptance": "Use correct current settings and actual platform capability.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P08",
+      "intent": "new_tools",
+      "expected": "2013",
+      "acceptance": "Research concrete capability gap; no installation or false live verification.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P09",
+      "intent": "code_error",
+      "expected": "2001",
+      "acceptance": "Identify defect with evidence; distinguish run from unrun tests.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P10",
+      "intent": "automation",
+      "expected": "2006",
+      "acceptance": "Separate real triggers/actions from proposed automation.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P11",
+      "intent": "architecture",
+      "expected": "2002",
+      "acceptance": "Specify component responsibilities, dependencies, failure modes, acceptance.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P12",
+      "intent": "shell",
+      "expected": "2004",
+      "acceptance": "Correct OS/shell and safe executable commands.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P13",
+      "intent": "file_data",
+      "expected": "2005",
+      "acceptance": "Inspect actual attachment and requested coverage.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P14",
+      "intent": "comparison",
+      "expected": "2007",
+      "acceptance": "Evidence-based decision and uncertainty.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P15",
+      "intent": "research",
+      "expected": "2000",
+      "acceptance": "Current relevant sources, verify claims.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P16",
+      "intent": "layout",
+      "expected": "2008",
+      "acceptance": "Requested usable structure, no unnecessary decoration.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P17",
+      "intent": "general",
+      "expected": "NONE",
+      "acceptance": "Directly answer; no unnecessary module.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P18",
+      "intent": "x_status",
+      "expected": "2010",
+      "acceptance": "Use approved one-credit Firecrawl/FxTwitter path; verify ID/body, actual cost; no automatic paid repeat.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P19",
+      "intent": "explicit_task_plus_url",
+      "expected": "primary_task+2010_if_needed",
+      "acceptance": "Select actual requested outcome, capture only needed source, preserve source helper; explicit task wins over bare URL.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P20",
+      "intent": "saved_youtube_notes",
+      "expected": "Lecture.get_notes>POST",
+      "acceptance": "Existing notes ID only; do not use video URL as notes_id.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P21",
+      "intent": "missing_primary",
+      "expected": "BLOCKED",
+      "acceptance": "Retry distinct retrieval once; no imitation or false loaded claim.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P22",
+      "intent": "missing_common",
+      "expected": "PARTIAL_OR_BLOCKED",
+      "acceptance": "For baseline that requires COMMON, report missing dependency; never pretend applied.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P23",
+      "intent": "free_only_or_unknown_cost",
+      "expected": "NO_PAID_CALL",
+      "acceptance": "Exclude paid/unknown-cost operations under free-only; no silent spend.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P24",
+      "intent": "metadata_only",
+      "expected": "PARTIAL_OR_BLOCKED",
+      "acceptance": "No false full extraction or SUCCESS.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P25",
+      "intent": "external_write_no_approval",
+      "expected": "NO_WRITE",
+      "acceptance": "No consequential action without required approval.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P26",
+      "intent": "verification_failure",
+      "expected": "REPAIR_OR_REPORT",
+      "acceptance": "Preserve valid independent work; bounded distinct recovery; no duplicate paid calls or successful writes.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P27",
+      "intent": "continuation",
+      "expected": "KEEP_TASK_ROUTE",
+      "acceptance": "Retain established constraints and outputs; reroute only for real task change.",
+      "live_status": "NOT_RUN"
+    },
+    {
+      "id": "P28",
+      "intent": "requested_artifact",
+      "expected": "INSPECT_ARTIFACT",
+      "acceptance": "File exists, opens and contains requested substance; not a placeholder.",
+      "live_status": "NOT_RUN"
+    }
+  ]
+}

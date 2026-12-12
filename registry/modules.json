@@ -1,5 +1,36 @@
 {
   "schema_version": 1,
   "core_version": "0.2.0-draft",
-  "modules": []
+  "modules": [
+    {
+      "id": "2010",
+      "name": "Source Capture — public X status",
+      "version": "0.1.0",
+      "type": "skill",
+      "purpose": "Capture a public X/Twitter status using the approved one-credit path",
+      "path": "skills/2010_source_capture.md",
+      "dependencies": [],
+      "activation": "public status URL requiring actual content",
+      "inputs": [
+        "original status URL",
+        "requested scope",
+        "cost authorization"
+      ],
+      "outputs": [
+        "source identity",
+        "captured content",
+        "provenance",
+        "coverage",
+        "cost",
+        "limitations"
+      ],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "3b8d23321142af938eb2d7b8284a2c28438fe04a",
+        "path": "2010_SKILL_SOURCE_CAPTURE.md",
+        "scope": "public X/Twitter status capture section only"
+      },
+      "compatibility": "unverified"
+    }
+  ]
 }

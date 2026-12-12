@@ -7,3 +7,7 @@ This closes missing internal registry paths and provides a zero-extension defaul
 Next, independently integrate and validate internal modules from Skills with explicit route IDs and complete dependency contracts. Start with Source Capture (including the verified historical one-credit X route), code audit, research, TickTick and food/cooking routes as demand requires. Do not copy the legacy Runtime authority, require the external repository at runtime, or claim a live test from static CI.
 
 Rollback: discard the isolated candidate branch/PR; main and the original architecture branch remain unchanged.
+
+## Updated product scope
+
+The P0 two-build experiment is superseded in this candidate by the owner's 1500-character Core target. P1 introduces the shared parity gate and the first actual internal route (public X status). The remaining baseline task families still require integration and live acceptance.

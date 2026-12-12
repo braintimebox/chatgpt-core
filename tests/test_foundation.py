@@ -17,7 +17,7 @@ class FoundationTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         for path in ("CORE_CONTRACT.md", "LOAD_PROTOCOL.md", "CAPABILITY_MODEL.md",
                      "SKILLS_INTEGRATION.md", "ACCEPTANCE_TESTS.md", "BOOTSTRAP.md",
-                     "VERSION.json", "registry", "bootstrap"):
+                     "VERSION.json", "registry", "bootstrap", "skills"):
             source = ROOT / path
             dest = self.root / path
             if source.is_dir():
@@ -35,6 +35,14 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(validate(self.root), [])
         routes = json.loads((self.root / "registry/routes.json").read_text())
         self.assertEqual(resolve_route(routes, "unmapped"), "CORE_ONLY")
+
+    def test_x_route_resolves_to_existing_skill(self):
+        routes = json.loads((self.root / "registry/routes.json").read_text())
+        self.assertEqual(resolve_route(routes, "x_status"), "2010")
+        source = (self.root / "skills/2010_source_capture.md").read_text()
+        for requirement in ("api.fxtwitter.com/2/status/{status_id}", "up to one credit",
+                            "Free-only overrides", "verify exact post ID", "actual credit receipt"):
+            self.assertIn(requirement, source)
 
     def test_missing_registry(self):
         (self.root / "registry/routes.json").unlink()

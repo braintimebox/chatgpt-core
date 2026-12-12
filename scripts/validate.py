@@ -100,7 +100,6 @@ def validate(root=ROOT):
                 errors.append("unresolved route: " + str(primary))
         for filename, limit, lines in (
             ("bootstrap/CI_1500.txt", 1500, policy["common"]),
-            ("bootstrap/CI_5000.txt", 5000, policy["common"] + policy["extended"]),
         ):
             actual = (root / filename).read_text(encoding="utf-8")
             expected = "\n".join(lines) + "\n"

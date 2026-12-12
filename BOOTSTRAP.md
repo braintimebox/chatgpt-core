@@ -1,9 +1,5 @@
 # Custom Instructions Bootstrap
 
-One canonical Core contract, two generated entry points:
-- [CI Lite (1500)](bootstrap/CI_1500.txt)
-- [CI Full (5000)](bootstrap/CI_5000.txt)
+The Core candidate is [CI_1500.txt](bootstrap/CI_1500.txt), a single entry point within 1500 characters including whitespace. Its canonical text is generated from [policy.json](bootstrap/policy.json). It loads the versioned Core contract, route registry and required GitHub modules for substantive tasks.
 
-Both are generated from [bootstrap/policy.json](bootstrap/policy.json) and must preserve the same hard gates. The extended text explains the gates, not a second runtime. Run `python scripts/validate.py` to validate the generated files and registry.
-
-Operational use requires a tagged release as specified in LOAD_PROTOCOL.md. This work branch is provisional: for a draft test explicitly select one exact commit and load all mandatory files from it. Do not install either variant as a production release yet. Do not mix with the legacy chatgpt-skills bootstrap.
+Validate using `python scripts/validate.py`. Draft tests use one exact revision; a tagged release and live acceptance are required for production installation. The shared parity gate is [docs/PARITY_3.2.3.md](docs/PARITY_3.2.3.md).
