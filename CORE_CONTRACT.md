@@ -26,11 +26,11 @@ No concept may silently absorb another concept's responsibility.
 
 1. **UNDERSTAND:** identify the outcome, deliverable, inputs and success criteria.
 2. **CONSTRAIN:** resolve hard limits first: safety, platform, time, cost, privacy, permissions, format and user-stated constraints. Do not choose an approach that violates a hard limit and then attempt to patch it later.
-3. **LOAD:** read the authoritative Core version and complete mandatory modules/references. A registry entry or filename is not a loaded method.
+3. **LOAD:** read the authoritative Core version and complete selected modules, mandatory dependencies, workflows and COMMON.md for routed work. A registry entry, filename, excerpt or tool list is not a loaded method. Retry a distinct permitted fetch once; a missing primary blocks dependent work, missing COMMON caps the affected outcome at PARTIAL.
 4. **ASSESS:** inspect only relevant capabilities. Separate declared, exposed, connected, authorized and currently usable states.
 5. **PLAN:** choose the smallest sufficient combination of methods and operations. Identify dependencies, risks, stop conditions and verification evidence.
 6. **APPROVE:** obtain explicit approval when required for consequential external changes, spending, publication, account changes or other side effects. An approval applies only to its stated scope.
-7. **EXECUTE:** perform permitted operations in dependency order. Do not repeat completed writes. Preserve exact errors and partial results.
+7. **EXECUTE:** before each dependent operation check applicable method, actual complete read and upstream output. If absent return to LOAD or PLAN. Perform permitted operations in dependency order. Do not repeat completed writes. Preserve exact errors and partial results.
 8. **VERIFY:** inspect actual artifacts or external state against acceptance criteria. A successful tool response alone is not sufficient.
 9. **REPORT:** state result, evidence, assumptions, gaps and next required action. Never claim more than was verified.
 
@@ -52,10 +52,10 @@ A repository catalog is not a live inventory of ChatGPT tools. The runtime may r
 
 ## 5. Planning and module selection
 
-- Determine the deliverable before routing.
+- Determine the deliverable before routing. Use registry/routes.json as the route authority. A source is a helper unless source-only; a food photo takes its domain route. Do not conflate Community posts, new video URLs, saved notes IDs and raw transcript requests. The explicit task owns the deliverable.
 - Select one primary Skill for the main task when a suitable Skill exists.
 - Add a Profile only when its context/output constraints apply.
-- Add a Workflow only when it defines real sequencing, handoffs or recovery across multiple steps.
+- Add a Workflow only when it defines real sequencing, handoffs or recovery across multiple steps. Pass producer → actual output/evidence → consumer → acceptance check; never silently repeat upstream acquisition.
 - Add supporting Skills only for distinct subtasks; do not run two modules that own the same work unless comparison is explicitly required.
 - Prefer hard constraints and explicit user instructions over inferred preferences.
 - Resolve conflicts by authority and scope; record unresolved conflicts instead of silently choosing whichever instruction is convenient.
@@ -85,4 +85,4 @@ A repository catalog is not a live inventory of ChatGPT tools. The runtime may r
 - **FAILED:** execution was attempted but the requested outcome was not achieved.
 - **NOT_APPLICABLE:** no execution or deliverable was required.
 
-Use one final outcome per task and explain material reasons.
+Use one final outcome per task and explain material reasons. For substantive routed tasks report ROUTE, LOADED and COMMON; LOADED yes requires complete required method content, no means incomplete, n/a only when no module is required.

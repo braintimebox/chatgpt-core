@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from validate import validate, resolve_route
+from validate import validate, resolve_route, resolve_plan
 
 class FoundationTests(unittest.TestCase):
     def setUp(self):
@@ -17,7 +17,7 @@ class FoundationTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         for path in ("CORE_CONTRACT.md", "LOAD_PROTOCOL.md", "CAPABILITY_MODEL.md",
                      "SKILLS_INTEGRATION.md", "ACCEPTANCE_TESTS.md", "BOOTSTRAP.md",
-                     "VERSION.json", "registry", "bootstrap", "skills"):
+                     "VERSION.json", "COMMON.md", "registry", "bootstrap", "skills", "profiles", "workflows"):
             source = ROOT / path
             dest = self.root / path
             if source.is_dir():
@@ -43,6 +43,29 @@ class FoundationTests(unittest.TestCase):
         for requirement in ("api.fxtwitter.com/2/status/{status_id}", "up to one credit",
                             "Free-only overrides", "verify exact post ID", "actual credit receipt"):
             self.assertIn(requirement, source)
+
+    def test_explicit_intent_retains_primary_and_source_helper(self):
+        routes = json.loads((self.root / "registry/routes.json").read_text())
+        self.assertEqual(resolve_plan(routes, "architecture", "ordinary_url", True),
+                         {"primary": "2002", "workflow": None, "supporting": ["2010"]})
+        self.assertEqual(resolve_plan(routes, "research", "youtube_community_post", True)["supporting"], ["2010"])
+
+    def test_distinct_source_workflows(self):
+        routes = json.loads((self.root / "registry/routes.json").read_text())
+        self.assertEqual(resolve_route(routes, "file_data"), "2005")
+        self.assertEqual(resolve_route(routes, "food_photo"), "3001")
+        self.assertEqual(resolve_route(routes, "youtube_video"), "W01")
+        self.assertEqual(resolve_route(routes, "saved_youtube_notes"), "W01")
+        self.assertEqual(resolve_plan(routes, "youtube_community_post"),
+                         {"primary": "2010", "workflow": "W02", "supporting": ["2003", "2008"]})
+
+    def test_unreachable_module_rejected(self):
+        self.json_edit("registry/routes.json", lambda d: d.update(routes=[r for r in d["routes"] if r["intent"] != "architecture"]))
+        self.assertTrue(any("unreachable module: 2002" in e for e in validate(self.root)))
+
+    def test_unresolved_workflow_rejected(self):
+        self.json_edit("registry/routes.json", lambda d: d["routes"][1].update(workflow="missing"))
+        self.assertTrue(any("unresolved workflow" in e for e in validate(self.root)))
 
     def test_missing_registry(self):
         (self.root / "registry/routes.json").unlink()

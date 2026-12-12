@@ -4,32 +4,176 @@
   "modules": [
     {
       "id": "2010",
-      "name": "Source Capture — public X status",
-      "version": "0.1.0",
+      "name": "Source Capture",
+      "version": "1.6.0",
       "type": "skill",
-      "purpose": "Capture a public X/Twitter status using the approved one-credit path",
       "path": "skills/2010_source_capture.md",
+      "purpose": "Retrieve source identity, actual content, coverage and provenance",
       "dependencies": [],
-      "activation": "public status URL requiring actual content",
-      "inputs": [
-        "original status URL",
-        "requested scope",
-        "cost authorization"
-      ],
-      "outputs": [
-        "source identity",
-        "captured content",
-        "provenance",
-        "coverage",
-        "cost",
-        "limitations"
-      ],
       "source": {
         "repository": "braintimebox/chatgpt-skills",
-        "commit": "3b8d23321142af938eb2d7b8284a2c28438fe04a",
-        "path": "2010_SKILL_SOURCE_CAPTURE.md",
-        "scope": "public X/Twitter status capture section only"
+        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
+        "path": "2010_SKILL_SOURCE_CAPTURE.md"
       },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "2003",
+      "name": "YouTube Intelligence",
+      "version": "1.5.0",
+      "type": "skill",
+      "path": "skills/2003_youtube_intelligence.md",
+      "purpose": "Interpret captured YouTube content and distinguish claims",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
+        "path": "2003_SKILL_YOUTUBE_INTELLIGENCE.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "2008",
+      "name": "Response Design",
+      "version": "1.1.0",
+      "type": "skill",
+      "path": "skills/2008_response_design.md",
+      "purpose": "Structure requested deliverables and visual briefs",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
+        "path": "2008_SKILL_RESPONSE_DESIGN.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "2005",
+      "name": "File and Data Auditor",
+      "version": "1.0.0",
+      "type": "skill",
+      "path": "skills/2005_file_data_auditor.md",
+      "purpose": "Inspect files/data and verify coverage",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
+        "path": "2005_SKILL_FILE_DATA_AUDITOR.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "2000",
+      "name": "Deep Research",
+      "version": "1.0.0",
+      "type": "skill",
+      "path": "skills/2000_deep_research.md",
+      "purpose": "Research and verify external evidence",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
+        "path": "2000_SKILL_DEEP_RESEARCH.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "2002",
+      "name": "Architecture Specification",
+      "version": "1.0.0",
+      "type": "skill",
+      "path": "skills/2002_architecture_spec.md",
+      "purpose": "Design coherent architecture and acceptance checks",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
+        "path": "2002_SKILL_ARCHITECTURE_SPEC.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "2007",
+      "name": "Decision Intelligence",
+      "version": "1.0.0",
+      "type": "skill",
+      "path": "skills/2007_decision_intelligence.md",
+      "purpose": "Compare decisions under constraints",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
+        "path": "2007_SKILL_DECISION_INTELLIGENCE.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "3001",
+      "name": "Nutrition Photo",
+      "version": "1.0.0",
+      "type": "profile",
+      "path": "profiles/3001_nutrition_photo.md",
+      "purpose": "Estimate food from a photo with stated uncertainty",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
+        "path": "3001_PROFILE_NUTRITION_PHOTO.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "3004",
+      "name": "Architect",
+      "version": "1.3.0",
+      "type": "profile",
+      "path": "profiles/3004_semantic_burning_architect.md",
+      "purpose": "Evidence-grounded systemic analysis/presentation overlay",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
+        "path": "3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "3006",
+      "name": "Clickbait Communication",
+      "version": "1.0.0",
+      "type": "profile",
+      "path": "profiles/3006_clickbait_communication.md",
+      "purpose": "Persuasive presentation when appropriate",
+      "dependencies": [],
+      "source": {
+        "repository": "braintimebox/chatgpt-skills",
+        "commit": "d1d710d40f8aec5eaf2d1717c9cf2ac6ed878f8e",
+        "path": "3006_PROFILE_CLICKBAIT_COMMUNICATION.md"
+      },
+      "compatibility": "unverified"
+    },
+    {
+      "id": "W01",
+      "name": "YouTube notes",
+      "version": "1.0.0",
+      "type": "workflow",
+      "path": "workflows/youtube_notes.md",
+      "purpose": "Use the native notes operation and shared POST, with source-capture fallback",
+      "dependencies": [],
+      "compatibility": "unverified"
+    },
+    {
+      "id": "W02",
+      "name": "YouTube Community",
+      "version": "1.0.0",
+      "type": "workflow",
+      "path": "workflows/youtube_community.md",
+      "purpose": "Capture → interpret → present Community source",
+      "dependencies": [
+        "2010",
+        "2003",
+        "2008"
+      ],
       "compatibility": "unverified"
     }
   ]

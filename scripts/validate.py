@@ -5,7 +5,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = ("CORE_CONTRACT.md", "LOAD_PROTOCOL.md", "CAPABILITY_MODEL.md",
-            "SKILLS_INTEGRATION.md", "ACCEPTANCE_TESTS.md", "BOOTSTRAP.md")
+            "SKILLS_INTEGRATION.md", "ACCEPTANCE_TESTS.md", "BOOTSTRAP.md", "COMMON.md")
 
 def read_json(root, path):
     return json.loads((root / path).read_text(encoding="utf-8"))
@@ -28,6 +28,17 @@ def resolve_route(routes, intent):
     if len(matches) > 1:
         raise ValueError("ambiguous intent: " + intent)
     return matches[0]["primary"] if matches else routes["default"]
+
+def resolve_plan(routes, intent, source_type=None, needs_source=False):
+    """Resolve normalized intent; actual language classification remains a live test."""
+    primary = resolve_route(routes, intent)
+    selected = next((r for r in routes["routes"] if r["intent"] == intent), {})
+    supporting = list(selected.get("supporting", []))
+    if needs_source and source_type:
+        helper = routes.get("source_helpers", {}).get(source_type)
+        if helper and helper != primary and helper not in supporting:
+            supporting.insert(0, helper)
+    return {"primary": primary, "workflow": selected.get("workflow"), "supporting": supporting}
 
 def validate(root=ROOT):
     errors = []
@@ -89,6 +100,7 @@ def validate(root=ROOT):
         if routes["default"] != "CORE_ONLY":
             errors.append("missing zero-extension CORE_ONLY default")
         intents = set()
+        reachable = set()
         for route in routes["routes"]:
             intent, primary = route["intent"], route["primary"]
             if not isinstance(intent, str) or not intent:
@@ -98,6 +110,34 @@ def validate(root=ROOT):
             intents.add(intent)
             if primary not in ids or ids[primary]["type"] not in ("skill", "profile", "workflow"):
                 errors.append("unresolved route: " + str(primary))
+            reachable.add(primary)
+            if "workflow" in route:
+                workflow = route["workflow"]
+                if workflow not in ids or ids[workflow]["type"] != "workflow":
+                    errors.append("unresolved workflow: " + str(workflow))
+                reachable.add(workflow)
+            supporting = route.get("supporting", [])
+            if len(supporting) != len(set(supporting)) or primary in supporting:
+                errors.append("duplicate supporting route: " + intent)
+            for helper in supporting:
+                if helper not in ids:
+                    errors.append("unresolved supporting route: " + str(helper))
+                reachable.add(helper)
+        for helper in routes.get("source_helpers", {}).values():
+            if helper not in ids:
+                errors.append("unresolved source helper: " + str(helper))
+            reachable.add(helper)
+        for overlay in routes.get("overlays", []):
+            mid = overlay["module"]
+            if mid not in ids or ids[mid]["type"] != "profile":
+                errors.append("unresolved profile overlay: " + str(mid))
+            for primary in overlay["primary"]:
+                if primary not in ids:
+                    errors.append("unresolved overlay primary: " + str(primary))
+            reachable.add(mid)
+        for mid in sorted(set(ids) - reachable):
+            if not any(mid in m["dependencies"] for m in ids.values()):
+                errors.append("unreachable module: " + mid)
         for filename, limit, lines in (
             ("bootstrap/CI_1500.txt", 1500, policy["common"]),
         ):
