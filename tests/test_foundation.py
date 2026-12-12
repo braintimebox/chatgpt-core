@@ -1,0 +1,82 @@
+import copy
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from validate import validate, resolve_route
+
+class FoundationTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        for path in ("CORE_CONTRACT.md", "LOAD_PROTOCOL.md", "CAPABILITY_MODEL.md",
+                     "SKILLS_INTEGRATION.md", "ACCEPTANCE_TESTS.md", "BOOTSTRAP.md",
+                     "VERSION.json", "registry", "bootstrap"):
+            source = ROOT / path
+            dest = self.root / path
+            if source.is_dir():
+                shutil.copytree(source, dest)
+            else:
+                shutil.copy2(source, dest)
+
+    def json_edit(self, name, edit):
+        path = self.root / name
+        data = json.loads(path.read_text(encoding="utf-8"))
+        edit(data)
+        path.write_text(json.dumps(data), encoding="utf-8")
+
+    def test_baseline_and_core_only(self):
+        self.assertEqual(validate(self.root), [])
+        routes = json.loads((self.root / "registry/routes.json").read_text())
+        self.assertEqual(resolve_route(routes, "unmapped"), "CORE_ONLY")
+
+    def test_missing_registry(self):
+        (self.root / "registry/routes.json").unlink()
+        self.assertTrue(validate(self.root))
+
+    def test_mixed_revision(self):
+        self.json_edit("registry/modules.json", lambda d: d.update(core_version="other"))
+        self.assertTrue(any("mixed" in e for e in validate(self.root)))
+
+    def test_bootstrap_drift_and_length(self):
+        p = self.root / "bootstrap/CI_1500.txt"
+        p.write_text("x" * 1501)
+        errors = validate(self.root)
+        self.assertTrue(any("drift" in e for e in errors))
+        self.assertTrue(any("length" in e for e in errors))
+
+    def test_route_conflict(self):
+        def edit(d):
+            d["routes"] = [{"intent": "source", "primary": "x"},
+                           {"intent": "source", "primary": "y"}]
+        self.json_edit("registry/routes.json", edit)
+        self.assertTrue(any("ambiguous" in e for e in validate(self.root)))
+        with self.assertRaises(ValueError):
+            resolve_route(json.loads((self.root/"registry/routes.json").read_text()), "source")
+
+    def test_external_dependency(self):
+        self.json_edit("VERSION.json", lambda d: d.update(external_runtime_dependencies=["external"]))
+        self.assertTrue(any("external mandatory" in e for e in validate(self.root)))
+
+    def test_cycle_and_missing_dep(self):
+        def edit(d):
+            d["modules"] = [
+                {"id": "a", "name": "a", "version": "1", "type": "skill",
+                 "purpose": "test", "path": "a.md", "dependencies": ["b"]},
+                {"id": "b", "name": "b", "version": "1", "type": "skill",
+                 "purpose": "test", "path": "b.md", "dependencies": ["a", "missing"]}]
+        (self.root/"a.md").write_text("a")
+        (self.root/"b.md").write_text("b")
+        self.json_edit("registry/modules.json", edit)
+        errors = validate(self.root)
+        self.assertTrue(any("cycle" in e for e in errors))
+        self.assertTrue(any("missing dependency" in e for e in errors))
+
+if __name__ == "__main__":
+    unittest.main()
